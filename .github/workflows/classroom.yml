@@ -32,9 +32,9 @@ jobs:
               if token not in content:
                 errors.append(f"report.md missing token: {token}")
 
-          runs_root = Path("runs/train/YOLOv5")
+          runs_root = Path("runs/train")
           if not runs_root.exists():
-            errors.append("runs/train/YOLOv5 not found， no training outputs found")
+            errors.append("runs/train not found， no training outputs found")
           else:
             run_dirs = [d for d in runs_root.iterdir() if d.is_dir()]
             if not run_dirs:

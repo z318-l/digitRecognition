@@ -5,7 +5,7 @@ from ultralytics import YOLO
 
 if __name__ == '__main__':
     model = YOLO('runs/train/YOLOv5/weights/best.pt')           # 训练得出的权重文件路径
-    model.predict(source='dataset/images/test',                 # 推理检测数据集路径
+    model.predict(source='../num1to6dataset/images/test',       # 推理检测数据集路径
                   imgsz=640,                                    # 推理时的输入尺寸，需与训练时大致一致
                   project='runs/detect',                        # 推理结果保存的根目录
                   name='detect',                                # 本次推理的子目录名

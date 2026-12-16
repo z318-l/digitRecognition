@@ -1,0 +1,14 @@
+# Dataset configuration for the digit 1-6 detection task
+path: C:/Users/31817/Documents/dusgroup/num1to6dataset
+train: images/train
+val: images/test
+test: images/test
+
+nc: 6
+names:
+  0: huoxiang1
+  1: huoxiang2
+  2: huoxiang3
+  3: huoxiang4
+  4: huoxiang5
+  5: huoxiang6

@@ -25,7 +25,6 @@ from tqdm import tqdm
 
 from ultralytics import YOLO
 from ultralytics.utils.torch_utils import select_device
-from ultralytics.nn.tasks import attempt_load_weights
 
 def get_weight_size(path):
     stats = os.stat(path)
@@ -44,16 +43,14 @@ if __name__ == '__main__':
     
     device = select_device(opt.device, batch=opt.batch)
     
-    # Model
+    # Model (Ultralytics 8.x: load through YOLO API, which replaces the removed
+    # attempt_load_weights helper used by the original script).
     weights = opt.weights
-    if weights.endswith('.pt'):
-        model = attempt_load_weights(weights, device=device, fuse=True)
-        print(f'Loaded {weights}')  # report
-    else:
-        model = YOLO(weights).model
-        model.fuse()
-        
+    model = YOLO(weights).model
+    model.fuse()
+    model.eval()
     model = model.to(device)
+    print(f'Loaded {weights}')  # report
     example_inputs = torch.randn((opt.batch, 3, *opt.imgs)).to(device)
     
     if opt.half:
