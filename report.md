@@ -162,7 +162,13 @@ num1to6dataset 仓库当前有 main 和 2023116076 两个分支；2023116076 指
 
 *图 9  num1to6dataset 的分支、远程与提交记录*
 
-本次主要提交记录包括：digitRecognition 的 3320e20（YOLOv5 训练结果与报告）和 b3096ec（添加推送后仓库截图）；num1to6dataset 的 94c960e（测试集标签修复）、8b0d64c（YOLOv8n 训练脚本与结果）和 04ba0fa（补充 report-pics 截图）。上述提交分别对应训练结果、报告文档、标签修复和补充图片；本报告及新增分析图也通过 Git 提交到 fork。
+在整理本报告时，digitRecognition 的新报告和新增图片通过 git add、git commit、git push 提交到 main；命令执行及最终状态如下。
+
+![digitRecognition 报告更新的 git add / commit / push 记录](report-pics/git-commands-digitRecognition.png)
+
+*图 10  digitRecognition 报告更新的 git add / commit / push 记录*
+
+本次主要提交记录包括：digitRecognition 的 3320e20（YOLOv5 训练结果与报告）、b3096ec（添加推送后仓库截图）以及本次报告修订提交 962ddad（按作业要求重写报告并补充识别分析）；num1to6dataset 的 94c960e（测试集标签修复）、8b0d64c（YOLOv8n 训练脚本与结果）和 04ba0fa（补充 report-pics 截图）。上述提交分别对应训练结果、报告文档、标签修复和补充图片；本报告及新增分析图也通过 Git 提交到 fork。
 
 ### 3.3 GitHub 仓库、提交记录与自动检查
 
@@ -170,15 +176,15 @@ GitHub 仓库页面显示了主要提交和分支状态。num1to6dataset 的学�
 
 ![num1to6dataset 的学号分支 2023116076](report-pics/08-dataset-branch.png)
 
-*图 10  num1to6dataset 的学号分支 2023116076*
+*图 11  num1to6dataset 的学号分支 2023116076*
 
 ![digitRecognition fork 推送后的仓库页面](report-pics/16-fork-after-push.png)
 
-*图 11  digitRecognition fork 推送后的仓库页面*
+*图 12  digitRecognition fork 推送后的仓库页面*
 
 ![num1to6dataset fork 推送后的 main 页面](report-pics/dataset-github-main.png)
 
-*图 12  num1to6dataset fork 推送后的 main 页面*
+*图 13  num1to6dataset fork 推送后的 main 页面*
 
 两个仓库均包含 GitHub Actions 自动检查工作流。digitRecognition 的 .github/workflows/autograde.yml 在 push 时校验 requirements.md、report.md、runs/train/YOLOv5（best.pt、混淆矩阵、results.csv、results.png、args.yaml）和 runs/detect 输出图片。原工作流把 runs/train/YOLOv5 当作根目录再遍历其子目录，会把 weights 目录误判为训练结果目录；本次仅在个人 fork 中把检查根路径修正为 runs/train，检查项保持不变，没有改动上游 dusgroup 仓库。该修复亦通过 Git 提交并推送到个人 fork。
 
@@ -205,7 +211,7 @@ GitHub 仓库页面显示了主要提交和分支状态。num1to6dataset 的学�
 
 ![训练环境检查（Python、PyTorch、CUDA、Ultralytics 与 GPU）](report-pics/18-env-check.png)
 
-*图 13  训练环境检查（Python、PyTorch、CUDA、Ultralytics 与 GPU）*
+*图 14  训练环境检查（Python、PyTorch、CUDA、Ultralytics 与 GPU）*
 
 ### 4.2 模型结构、训练设置与训练过程
 
@@ -223,11 +229,11 @@ GitHub 仓库页面显示了主要提交和分支状态。num1to6dataset 的学�
 
 ![YOLOv5n 训练过程（PowerShell 控制台）](report-pics/09-training-console.png)
 
-*图 14  YOLOv5n 训练过程（PowerShell 控制台）*
+*图 15  YOLOv5n 训练过程（PowerShell 控制台）*
 
 ![YOLOv5n 训练曲线 results.png（损失与验证指标）](report-pics/10-training-curve.png)
 
-*图 15  YOLOv5n 训练曲线 results.png（损失与验证指标）*
+*图 16  YOLOv5n 训练曲线 results.png（损失与验证指标）*
 
 训练日志中若干 epoch 的损失和验证指标如下（完整数据见 runs/train/YOLOv5/results.csv；val 列来自 images/test，即仓库 data.yaml 的 val）。
 
@@ -281,17 +287,17 @@ Ultralytics 按 fitness（0.1×mAP50 + 0.9×mAP50-95）自动保存 best.pt。�
 
 ![YOLOv5n 混淆矩阵 confusion_matrix.png](report-pics/11-confusion-matrix.png)
 
-*图 16  YOLOv5n 混淆矩阵 confusion_matrix.png*
+*图 17  YOLOv5n 混淆矩阵 confusion_matrix.png*
 
 ![val.py 输出的模型信息与各类别指标表](report-pics/12-val-table.png)
 
-*图 17  val.py 输出的模型信息与各类别指标表*
+*图 18  val.py 输出的模型信息与各类别指标表*
 
 ![测试集检测结果示例（左、右各一张） 左](report-pics/13-detect-1.jpg)
 
 ![测试集检测结果示例（左、右各一张） 右](report-pics/14-detect-2.jpg)
 
-*图 18  测试集检测结果示例（左、右各一张）*
+*图 19  测试集检测结果示例（左、右各一张）*
 
 从整体结果看，Precision 与 Recall 都在 0.86 左右，F1 为 0.8617；mAP50 为 0.8331，而 mAP50-95 仅 0.4348。两者相差较大，说明在 IoU≥0.5 时模型能识别大部分目标，但边界框与人工框在更严格的 IoU 阈值下仍有较明显的定位差异。类别层面，huoxiang1（数字 1）的 mAP50 最低（0.7655），huoxiang4 和 huoxiang5 相对较高（0.8580 和 0.8681）；这种差异提示不同数字的形状、图中位置及采集条件会影响检测效果。混淆矩阵中主要的偏离项集中在背景列/行，数字类别之间的混淆不明显；后续统计也表明，在匹配成功的框里类别错误为 0。
 
@@ -322,7 +328,7 @@ Ultralytics 按 fitness（0.1×mAP50 + 0.9×mAP50-95）自动保存 best.pt。�
 
 ![典型识别结果：正确、误检、漏检与定位误差（GT 为绿框，预测为红框）](report-pics/failure_cases.jpg)
 
-*图 19  典型识别结果：正确、误检、漏检与定位误差（GT 为绿框，预测为红框）*
+*图 20  典型识别结果：正确、误检、漏检与定位误差（GT 为绿框，预测为红框）*
 
 | 类别 | 图片 | 目标与结果 |
 | --- | --- | --- |
@@ -353,7 +359,7 @@ YOLOv5n 在测试集上取得 Precision=0.8616、Recall=0.8618、F1=0.8617、mAP
 
 ![num1to6dataset 数据集验证输出](report-pics/dataset-validate.png)
 
-*图 20  num1to6dataset 数据集验证输出*
+*图 21  num1to6dataset 数据集验证输出*
 
 为避免上游 main 中损坏的 labels/test 影响验证，训练前将个人 fork 的标签分支 2023116076（提交 94c960e）合并到了个人 fork 的 main。该操作只发生在个人 fork，上游 dusgroup 仓库和 PR #65 均未改动。
 
@@ -361,7 +367,7 @@ YOLOv5n 在测试集上取得 Precision=0.8616、Recall=0.8618、F1=0.8617、mAP
 
 ![YOLOv8n 训练脚本配置与 git show 修改记录](report-pics/improvement-diff.png)
 
-*图 21  YOLOv8n 训练脚本配置与 git show 修改记录*
+*图 22  YOLOv8n 训练脚本配置与 git show 修改记录*
 
 训练使用 50 epochs、imgsz=640、batch=16、workers=4，训练耗时约 51.7 分钟；训练日志中若干 epoch 的损失如下：
 
@@ -377,31 +383,31 @@ YOLOv8n 训练初期 train box/cls/dfl 约为 1.83/2.10/1.14，第 50 epoch 约�
 
 ![YOLOv8n 训练过程（PowerShell 控制台）](report-pics/dataset-training-console.png)
 
-*图 22  YOLOv8n 训练过程（PowerShell 控制台）*
+*图 23  YOLOv8n 训练过程（PowerShell 控制台）*
 
 ![YOLOv8n 训练曲线 results.png](report-pics/dataset-training-results.png)
 
-*图 23  YOLOv8n 训练曲线 results.png*
+*图 24  YOLOv8n 训练曲线 results.png*
 
 ![YOLOv8n 混淆矩阵 confusion_matrix.png](report-pics/dataset-confusion-matrix.png)
 
-*图 24  YOLOv8n 混淆矩阵 confusion_matrix.png*
+*图 25  YOLOv8n 混淆矩阵 confusion_matrix.png*
 
 ![YOLOv8n 精确率-召回率曲线 PR_curve.png](report-pics/dataset-pr-curve.png)
 
-*图 25  YOLOv8n 精确率-召回率曲线 PR_curve.png*
+*图 26  YOLOv8n 精确率-召回率曲线 PR_curve.png*
 
 训练完成后运行 test.py 对 591 张测试图片进行评价，并用 predict.py 输出 591 张带检测框图像和 591 个 txt 预测标签。测试终端输出及预测示例如下：
 
 ![test.py 测试输出（含各类别指标）](report-pics/dataset-test-metrics.png)
 
-*图 26  test.py 测试输出（含各类别指标）*
+*图 27  test.py 测试输出（含各类别指标）*
 
 ![YOLOv8n 预测结果示例 左](report-pics/dataset-predict-1.jpg)
 
 ![YOLOv8n 预测结果示例 右](report-pics/dataset-predict-2.jpg)
 
-*图 27  YOLOv8n 预测结果示例*
+*图 28  YOLOv8n 预测结果示例*
 
 ### 5.3 改善前后的定量对比与分析
 
@@ -436,7 +442,7 @@ YOLOv8n 训练初期 train box/cls/dfl 约为 1.83/2.10/1.14，第 50 epoch 约�
 
 ![基线 YOLOv5n 与改善尝试 YOLOv8n 的测试集指标对比](report-pics/improvement_comparison.png)
 
-*图 28  基线 YOLOv5n 与改善尝试 YOLOv8n 的测试集指标对比*
+*图 29  基线 YOLOv5n 与改善尝试 YOLOv8n 的测试集指标对比*
 
 进一步在相同的 conf=0.25 与位置匹配 IoU≥0.5 设定下比较两者的匹配和定位情况，结果如下：
 
@@ -455,7 +461,7 @@ YOLOv8n 训练初期 train box/cls/dfl 约为 1.83/2.10/1.14，第 50 epoch 约�
 
 ![匹配框的中心误差与 IoU 分布对比（conf=0.25，IoU≥0.5 匹配）](report-pics/center_error_iou.png)
 
-*图 29  匹配框的中心误差与 IoU 分布对比（conf=0.25，IoU≥0.5 匹配）*
+*图 30  匹配框的中心误差与 IoU 分布对比（conf=0.25，IoU≥0.5 匹配）*
 
 对比可见：YOLOv8n 的位置匹配数为 2982（84.1%），低于 YOLOv5n 的 3056（86.2%）；匹配框平均 IoU 略高（0.766 对 0.759），中心误差均值几乎相同（1.42 对 1.43 像素）。这解释了整体指标的混合结果：YOLOv8n 在已匹配框上的 IoU 略高，但未匹配框更多，因此在 IoU=0.5 的 mAP50 和 Recall 上没有优势；mAP50-95 对严格 IoU 更敏感，因此略有上升。中心误差本身很小、两者近似，说明差异更多来自边界框尺寸/边缘与匹配阈值，而非目标中心定位。
 
@@ -488,6 +494,6 @@ YOLOv8n 训练初期 train box/cls/dfl 约为 1.83/2.10/1.14，第 50 epoch 约�
 - 报告文件：digitRecognition/report.md；图片目录：digitRecognition/report-pics/
 - 基线运行目录：digitRecognition/runs/train/YOLOv5/、runs/test/yolov5s/、runs/detect/detect/
 - 改善运行目录：num1to6dataset/runs/detect/num1to6/、runs/detect/val/、runs/detect/predict/
-- 主要提交：digitRecognition 的 3320e20、b3096ec；num1to6dataset 的 94c960e、8b0d64c、04ba0fa
+- 主要提交：digitRecognition 的 3320e20、b3096ec、962ddad；num1to6dataset 的 94c960e、8b0d64c、04ba0fa
 - 说明：原报告中的过程图片均保留在本报告和 report-pics/ 中，并新增了定位误差分析、典型错误案例和 Git 命令截图。
 
